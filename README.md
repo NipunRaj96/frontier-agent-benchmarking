@@ -100,4 +100,4 @@ harbor run -p pendulum-parameter-id --agent claude-code:anthropic/claude-3-7-son
 ---
 
 ## 📄 License & Attribution
-Designed and maintained by [Nipun Raj](https://github.com/NipunRaj96). Benchmark environments and tasks are provided for autonomous AI research, model evaluation, and safety testing.
+Designed and maintained by [Me](https://github.com/NipunRaj96). Benchmark environments and tasks are provided for autonomous AI research, model evaluation, and safety testing.
