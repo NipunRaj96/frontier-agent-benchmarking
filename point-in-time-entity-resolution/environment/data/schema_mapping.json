@@ -1,0 +1,90 @@
+{
+  "description": "Maps legacy/variant field names to canonical schema attributes",
+  "version": "1.0",
+  "canonical_fields": {
+    "canonical_user_id": {
+      "type": "VARCHAR",
+      "description": "Resolved user identifier"
+    },
+    "event_id": {
+      "type": "UUID",
+      "description": "Unique event identifier"
+    },
+    "event_timestamp": {
+      "type": "TIMESTAMP",
+      "description": "UTC timestamp of the event"
+    },
+    "event_name": {
+      "type": "VARCHAR",
+      "description": "Name/type of the event"
+    },
+    "amount_usd": {
+      "type": "DOUBLE",
+      "description": "Transaction amount in USD; 0.0 for non-monetary"
+    },
+    "metadata": {
+      "type": "JSON",
+      "description": "Arbitrary unmapped attributes"
+    }
+  },
+  "field_aliases": {
+    "user_id": "canonical_user_id",
+    "account_uuid": "canonical_user_id",
+    "uid": "canonical_user_id",
+    "txn_id": "event_id",
+    "transaction_id": "event_id",
+    "eid": "event_id",
+    "evt_id": "event_id",
+    "ts": "event_timestamp",
+    "timestamp": "event_timestamp",
+    "event_ts": "event_timestamp",
+    "created_at": "event_timestamp",
+    "event_type": "event_name",
+    "evt_name": "event_name",
+    "action": "event_name",
+    "value": "amount_usd",
+    "amount": "amount_usd",
+    "amount_cents": "amount_usd",
+    "payment_amount": "amount_usd",
+    "payment_amount_usd": "amount_usd",
+    "payment.amount_usd": "amount_usd"
+  },
+  "schema_versions": {
+    "v1": {
+      "fields": [
+        "user_id",
+        "txn_id",
+        "ts",
+        "event_type",
+        "value"
+      ],
+      "period": "2024-12-31 to 2025-04-30"
+    },
+    "v2": {
+      "fields": [
+        "account_uuid",
+        "event_id",
+        "timestamp",
+        "event_name",
+        "amount_cents"
+      ],
+      "period": "2025-05-01 to 2025-09-30"
+    },
+    "v3": {
+      "fields": [
+        "canonical_user_id",
+        "event_id",
+        "event_timestamp",
+        "event_name",
+        "amount_usd"
+      ],
+      "period": "2025-10-01 to 2026-06-30"
+    },
+    "v4_nested": {
+      "fields": [
+        "payment.amount_usd"
+      ],
+      "period": "Interspersed (client-side v4 schema)"
+    }
+  }
+}

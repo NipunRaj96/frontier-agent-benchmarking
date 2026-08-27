@@ -1,0 +1,19 @@
+# Ignore Git history
+.git/
+.gitignore
+
+# Ignore local planning and tracking files
+task.md
+implementation_plan.md
+
+# Ignore output directories and generated data
+output/
+__pycache__/
+*.pyc
+
+# CRITICAL: Ignore solution, generator, and test files so the agent cannot cheat
+solve.sh
+solve.py
+generate_data.py
+tests/
+

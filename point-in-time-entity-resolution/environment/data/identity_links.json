@@ -1,0 +1,370 @@
+[
+  {
+    "link_id": "3d7525ed-8906-bb9b-4120-8d2571a802f1",
+    "anonymous_id": "anon_sess_001",
+    "device_id": null,
+    "account_id": "acc_001",
+    "link_timestamp": "2025-04-11T11:21:41Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "eeeebe63-1e1f-2d0f-67c5-55e5ab612003",
+    "anonymous_id": "anon_sess_002",
+    "device_id": null,
+    "account_id": "acc_002",
+    "link_timestamp": "2025-02-03T10:14:03Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "54f90af3-3339-4fa4-1b36-ef96b1663cfc",
+    "anonymous_id": "anon_sess_003",
+    "device_id": null,
+    "account_id": "acc_003",
+    "link_timestamp": "2025-08-16T14:55:05Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "13893ff1-c171-9c15-f4a7-bffb6104dc08",
+    "anonymous_id": "anon_sess_004",
+    "device_id": null,
+    "account_id": "acc_004",
+    "link_timestamp": "2025-07-24T05:06:54Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "2c568ad8-5c29-12a3-5b78-048ba871e98d",
+    "anonymous_id": "anon_sess_005",
+    "device_id": null,
+    "account_id": "acc_005",
+    "link_timestamp": "2025-07-07T08:56:59Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "4ad70e25-2b9b-bc81-69eb-f8939192b38c",
+    "anonymous_id": "anon_sess_006",
+    "device_id": null,
+    "account_id": "acc_006",
+    "link_timestamp": "2025-05-03T09:10:31Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "2db08259-b694-4461-6a3f-7ad20d4fc05f",
+    "anonymous_id": "anon_sess_007",
+    "device_id": null,
+    "account_id": "acc_007",
+    "link_timestamp": "2025-04-04T14:38:54Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "33cde22f-cb0b-c06f-646b-395546d153e0",
+    "anonymous_id": "anon_sess_008",
+    "device_id": null,
+    "account_id": "acc_008",
+    "link_timestamp": "2026-03-14T14:22:08Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "b7716212-37ed-6af9-f151-c7d1ecba3eb4",
+    "anonymous_id": "anon_sess_009",
+    "device_id": null,
+    "account_id": "acc_009",
+    "link_timestamp": "2025-03-23T12:39:26Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "da946814-80b7-5338-c82e-aba00b21f057",
+    "anonymous_id": "anon_sess_010",
+    "device_id": null,
+    "account_id": "acc_010",
+    "link_timestamp": "2026-04-18T15:34:41Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "60d7bbac-859d-a0c9-c757-acab10b96fe5",
+    "anonymous_id": "anon_sess_011",
+    "device_id": null,
+    "account_id": "acc_011",
+    "link_timestamp": "2025-12-08T17:11:34Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "3bb96038-5379-024c-7a05-9d21ac2e4c2e",
+    "anonymous_id": "anon_sess_012",
+    "device_id": null,
+    "account_id": "acc_012",
+    "link_timestamp": "2025-02-08T16:28:19Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "c3fc22d6-7ff7-8a3d-5945-4fd3a9d64ab7",
+    "anonymous_id": "anon_sess_013",
+    "device_id": null,
+    "account_id": "acc_013",
+    "link_timestamp": "2025-02-07T03:27:37Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "9c324102-929f-7a7a-8009-aa56cb02ed63",
+    "anonymous_id": "anon_sess_014",
+    "device_id": null,
+    "account_id": "acc_014",
+    "link_timestamp": "2025-03-28T18:36:21Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "b24298c7-49fa-0d2c-7852-7c5e5a133a14",
+    "anonymous_id": "anon_sess_015",
+    "device_id": null,
+    "account_id": "acc_015",
+    "link_timestamp": "2025-07-03T19:42:26Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "e0d226df-50a0-1c7f-4572-cbfd56a59928",
+    "anonymous_id": "anon_sess_016",
+    "device_id": null,
+    "account_id": "acc_016",
+    "link_timestamp": "2025-07-14T17:06:48Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "fe48170a-ce00-96d5-dfef-3a999330179e",
+    "anonymous_id": "anon_sess_017",
+    "device_id": null,
+    "account_id": "acc_017",
+    "link_timestamp": "2026-02-11T12:30:19Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "deb6dc92-4304-982c-0308-3872f7bead11",
+    "anonymous_id": "anon_sess_018",
+    "device_id": null,
+    "account_id": "acc_018",
+    "link_timestamp": "2026-04-27T14:26:33Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "36518ee0-7b7a-ef24-a0f1-a197229baed2",
+    "anonymous_id": "anon_sess_019",
+    "device_id": null,
+    "account_id": "acc_019",
+    "link_timestamp": "2025-02-04T14:39:58Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "b6974a63-1fdb-4c2b-4228-5098237eeda2",
+    "anonymous_id": "anon_sess_020",
+    "device_id": null,
+    "account_id": "acc_020",
+    "link_timestamp": "2026-03-26T22:21:58Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "4803fa81-b437-2d9d-e79f-961d3e1215dc",
+    "anonymous_id": "anon_sess_021",
+    "device_id": null,
+    "account_id": "acc_001",
+    "link_timestamp": "2025-06-18T10:36:08Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "1daafce6-b094-599f-d960-aaa8499229f5",
+    "anonymous_id": "anon_sess_022",
+    "device_id": null,
+    "account_id": "acc_002",
+    "link_timestamp": "2026-03-14T06:26:43Z",
+    "link_method": "oauth_login"
+  },
+  {
+    "link_id": "e6fd5ce5-b60a-ea34-dc79-24620bc55aba",
+    "anonymous_id": null,
+    "device_id": "dev_001",
+    "account_id": "acc_001",
+    "link_timestamp": "2025-06-26T22:12:29Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "8ab8a068-178f-8086-a2c5-3cc02116d4d4",
+    "anonymous_id": null,
+    "device_id": "dev_001",
+    "account_id": "acc_006",
+    "link_timestamp": "2025-11-26T14:39:19Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "0e10476a-08e8-1600-5bdb-51dbfc06ce7d",
+    "anonymous_id": null,
+    "device_id": "dev_002",
+    "account_id": "acc_002",
+    "link_timestamp": "2025-07-08T10:55:54Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "59325973-dcfb-672c-1267-ec51afa12be8",
+    "anonymous_id": null,
+    "device_id": "dev_002",
+    "account_id": "acc_007",
+    "link_timestamp": "2026-04-18T20:21:15Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "5b6b415f-14e0-5826-1c7d-2bed9ff1c3e5",
+    "anonymous_id": null,
+    "device_id": "dev_003",
+    "account_id": "acc_003",
+    "link_timestamp": "2025-05-03T00:55:31Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "bdaa0553-4ed1-4ada-fd30-bba158ea75d6",
+    "anonymous_id": null,
+    "device_id": "dev_003",
+    "account_id": "acc_008",
+    "link_timestamp": "2025-09-04T12:34:22Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "3064f095-ebb2-e872-b78d-f164cad4c2e0",
+    "anonymous_id": null,
+    "device_id": "dev_004",
+    "account_id": "acc_004",
+    "link_timestamp": "2025-03-18T00:07:57Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "6e73b598-81d6-7989-3455-b36f627e69e9",
+    "anonymous_id": null,
+    "device_id": "dev_004",
+    "account_id": "acc_009",
+    "link_timestamp": "2026-02-13T03:03:06Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "0ae07d02-f4cb-9091-db0b-df3c4bdcc7d1",
+    "anonymous_id": null,
+    "device_id": "dev_005",
+    "account_id": "acc_005",
+    "link_timestamp": "2025-05-27T03:21:52Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "95596131-f0bb-6a51-9d9b-4f5a370125af",
+    "anonymous_id": null,
+    "device_id": "dev_005",
+    "account_id": "acc_010",
+    "link_timestamp": "2025-12-18T21:56:55Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "58e627e1-9a36-e130-86af-eb4b810e66ba",
+    "anonymous_id": "anon_sess_006",
+    "device_id": "dev_006",
+    "account_id": null,
+    "link_timestamp": "2025-05-15T18:20:52Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "781dce59-1f5d-ad1d-9f28-573ca5fa1438",
+    "anonymous_id": "anon_sess_007",
+    "device_id": "dev_007",
+    "account_id": null,
+    "link_timestamp": "2025-07-01T05:44:21Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "8b2c5b16-06b3-aac7-1473-2b4735535ece",
+    "anonymous_id": "anon_sess_008",
+    "device_id": "dev_008",
+    "account_id": null,
+    "link_timestamp": "2025-10-03T10:34:37Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "4ac186f7-2f0a-1391-35cc-4eca6c36e62a",
+    "anonymous_id": "anon_sess_009",
+    "device_id": "dev_009",
+    "account_id": null,
+    "link_timestamp": "2025-04-04T09:20:15Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "ace0057d-f34d-ee9c-e2a8-7e3ea47a9c9f",
+    "anonymous_id": "anon_sess_010",
+    "device_id": "dev_010",
+    "account_id": null,
+    "link_timestamp": "2025-03-28T00:54:28Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "c3477201-fd4c-08dd-9624-d43327f1ff88",
+    "anonymous_id": null,
+    "device_id": "dev_011",
+    "account_id": "acc_011",
+    "link_timestamp": "2025-11-06T02:21:29Z",
+    "link_method": "api_token"
+  },
+  {
+    "link_id": "c8f1f82b-eaef-9b59-7dd1-b597cb21b2e5",
+    "anonymous_id": null,
+    "device_id": "dev_012",
+    "account_id": "acc_012",
+    "link_timestamp": "2025-03-31T02:55:26Z",
+    "link_method": "api_token"
+  },
+  {
+    "link_id": "9d48dbee-30d0-714b-2cfc-c983c641c2c8",
+    "anonymous_id": null,
+    "device_id": "dev_013",
+    "account_id": "acc_013",
+    "link_timestamp": "2025-10-20T19:51:38Z",
+    "link_method": "api_token"
+  },
+  {
+    "link_id": "984e225f-6790-ad38-504c-8d6a3d6a2df1",
+    "anonymous_id": null,
+    "device_id": "dev_014",
+    "account_id": "acc_014",
+    "link_timestamp": "2025-10-09T03:47:57Z",
+    "link_method": "api_token"
+  },
+  {
+    "link_id": "59fbdc32-d3d7-fd7f-79ed-96e1cbe6e0d5",
+    "anonymous_id": null,
+    "device_id": "dev_015",
+    "account_id": "acc_015",
+    "link_timestamp": "2026-04-28T22:16:08Z",
+    "link_method": "api_token"
+  },
+  {
+    "link_id": "212b3f32-db6b-a5c7-4167-f1f4b6a30fad",
+    "anonymous_id": null,
+    "device_id": "dev_edge_relink_001",
+    "account_id": "acc_001",
+    "link_timestamp": "2025-03-01T10:00:00Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "6857048a-427a-c84b-8a8a-7eab8e73dac2",
+    "anonymous_id": null,
+    "device_id": "dev_edge_relink_001",
+    "account_id": "acc_002",
+    "link_timestamp": "2025-09-01T10:00:00Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "782b5bd7-e5c9-44cb-6c0e-5dbcddfbbd87",
+    "anonymous_id": null,
+    "device_id": "dev_edge_conflict_001",
+    "account_id": "acc_003",
+    "link_timestamp": "2025-04-01T10:00:00Z",
+    "link_method": "device_fingerprint"
+  },
+  {
+    "link_id": "97a146f2-5322-4e57-eac2-12d1b2d2a219",
+    "anonymous_id": "anon_edge_conflict_001",
+    "device_id": null,
+    "account_id": "acc_004",
+    "link_timestamp": "2025-02-01T10:00:00Z",
+    "link_method": "oauth_login"
+  }
+]

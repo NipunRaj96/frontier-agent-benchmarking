@@ -1,0 +1,40 @@
+artifacts = [
+  "/app/output/canonical_user_events.parquet",
+  "/app/output/user_daily_features.parquet"
+]
+
+[task]
+name        = "benchmark/point-in-time-entity-resolution"
+description = "Build a point-in-time correct, entity-resolved analytical dataset from multi-source, schema-drifted, out-of-order event streams."
+
+[metadata]
+# --- Pre-seeded for you when this repo was created — DO NOT EDIT ---
+category    = "Data Science and Reporting"
+subcategory = "Dataset preparation for analysis"
+# --- Fixed for this dataset — LEAVE AS-IS ---
+model_tested = "Opus-4.8"
+agent_tested = "Terminus-2"
+# --- Filled in ---
+task_objective            = ["implement", "transform"]
+artifact_type             = ["dataset_or_tabular_file"]
+expert_time_estimate_hours = 4
+difficulty_explanation    = "Requires simultaneously handling schema drift across four log format versions, strict point-in-time identity graph resolution (no retroactive linking), multi-source deduplication with server-wins semantics, out-of-order event streams, and generation of a gap-free dense daily grid with rolling window metrics—all in a single coherent pipeline. The dataset consists of 18 months of synthetically generated logs with injected enterprise edge cases, accurately reflecting realistic production stream complexity. The dataset includes common serialization anomalies such as literal string 'null' and 'N/A' values masquerading as valid UUIDs, requiring explicit defensive filtering beyond standard null checks. The identity resolution requires multi-hop transitive graph traversal (device -> anon -> account) with independent temporal constraints at each hop."
+
+solution_explanation      = "Flatten and alias-map all log fields using schema_mapping.json, deduplicate by event_id preferring server records, parse identity links into a sorted index keyed by device_id/anonymous_id, resolve each event's canonical_user_id as-of its event_timestamp (earliest-link-wins tie-break, anon:* fallback), set amount_usd=0.0 for non-monetary events, then generate a dense calendar spine per user from first-event-date through 2026-06-30 and compute 30d spend / 7d active-day rolling metrics via window joins."
+verification_explanation  = "Tests verify: (1) both Parquet files exist with correct schemas; (2) event_id uniqueness after dedup; (3) point-in-time identity correctness via spot checks on known pre/post-link events and tie-break cases; (4) dense grid completeness—no missing (user, date) pairs; (5) rolling metric accuracy against a ground-truth DuckDB recomputation with tolerance 1e-4; (6) correct handling of null/bad records; (7) amount_usd=0.0 for non-monetary events. The 1e-4 tolerance is strictly a float-precision epsilon for monetary sums to account for standard floating-point accumulation error, not a correctness band."
+
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus              = 2
+memory_mb         = 4096
+storage_mb        = 10240
+gpus              = 0
+allow_internet    = true
+mcp_servers       = []

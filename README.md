@@ -21,28 +21,31 @@ Evaluating frontier language models on real-world engineering requires benchmark
 
 | Task Directory | Category & Domain | Primary Technology Stack | Difficulty | Key Competency |
 | :--- | :--- | :--- | :--- | :--- |
-| [`pendulum-parameter-id`](./pendulum-parameter-id) | **Scientific Computing & Physics** | Python 3.13, SciPy (`solve_ivp`, `UnivariateSpline`), NumPy, Pandas | Expert (3.0h) | Non-linear parameter identification with quadratic air drag under sensor jitter & forward trajectory forecasting. |
-| [`point-in-time-entity-resolution`](./point-in-time-entity-resolution) | **Data Engineering & Analytics** | Python 3.13, DuckDB, Polars, PyArrow, Parquet | Lead Engineer (4.0h) | Multi-source schema drift reconciliation, causal point-in-time identity graph resolution, and dense daily rolling feature engineering. |
+| [**`pendulum-parameter-id`**](./pendulum-parameter-id) | **Scientific Computing & Physics** | Python 3.13, SciPy (`solve_ivp`, `UnivariateSpline`), NumPy, Pandas | Expert (3.0h) | Non-linear parameter identification with quadratic air drag under sensor jitter & forward trajectory forecasting. |
+| [**`point-in-time-entity-resolution`**](./point-in-time-entity-resolution) | **Data Engineering & Analytics** | Python 3.13, DuckDB, Polars, PyArrow, Parquet | Lead Engineer (4.0h) | Multi-source schema drift reconciliation, causal point-in-time identity graph resolution, and dense daily rolling feature engineering. |
 
 ---
 
-## 🔬 Task Deep-Dives
+## 🔬 Task Highlights & Deep-Dives
 
-### 1. Physics & Scientific Computing: `pendulum-parameter-id`
-* **Problem**: Extract four physical parameters of a non-linear driven-damped pendulum from noisy, jittered 50 Hz sensor telemetry:
+### 1. [`pendulum-parameter-id`](./pendulum-parameter-id) (Physics & Scientific Computing)
+* **Problem**: Extract four physical parameters ($\gamma, L, A, \omega_d$) of a non-linear driven-damped pendulum from noisy, jittered 50 Hz sensor telemetry:
   $$\frac{d^2\theta}{dt^2} + \gamma \left|\frac{d\theta}{dt}\right|\frac{d\theta}{dt} + \frac{g}{L}\sin(\theta) = A\cos(\omega_d t)$$
 * **Core Challenges**:
   * Naive finite-difference derivatives amplify sensor noise by >15%, leading to optimization divergence.
   * Natural frequency resonance ($\omega_0 \approx 3.4\text{ rad/s}$) obscures the true driving frequency ($\omega_d = 4.8\text{ rad/s}$), rendering simple FFT frequency extraction ineffective.
   * Solved via two-pass spline collocation design matrices and forward Runge-Kutta (RK45) trajectory integration.
 * **Tolerances**: $\gamma \pm 3\%$, $L \pm 1\%$, $A \pm 2\%$, $\omega_d \pm 0.5\%$, and Forecast MAE $\le 0.025\text{ rad}$.
+* 📖 *Read the full technical specification in [`pendulum-parameter-id/README.md`](./pendulum-parameter-id/README.md).*
 
-### 2. Data Engineering: `point-in-time-entity-resolution`
-* **Problem**: Build a point-in-time correct, entity-resolved analytical dataset from multi-source, out-of-order, schema-drifted event streams.
+### 2. [`point-in-time-entity-resolution`](./point-in-time-entity-resolution) (Data Engineering & Analytics)
+* **Problem**: Ingest 18 months of raw, asynchronous, multi-source event streams, reconcile structural schema evolution, resolve causal identity links, and build a production-grade analytical Parquet feature store.
 * **Core Challenges**:
   * Resolving anonymous sessions to authenticated accounts strictly *as-of* the event timestamp (preventing retroactive target leakage).
   * Reconciling schema drift across multiple log versions without dropping unmapped nested payload structures.
   * Constructing a zero-gap dense daily feature grid with 7-day active and 30-day rolling monetary window aggregations.
+* **Tolerances**: Strict schema matching, primary key uniqueness, and float accumulation tolerance $\le 10^{-4}$.
+* 📖 *Read the full technical specification in [`point-in-time-entity-resolution/README.md`](./point-in-time-entity-resolution/README.md).*
 
 ---
 
@@ -52,6 +55,7 @@ Each benchmark task is self-contained and structured according to standard Harbo
 
 ```text
 task-directory/
+├── README.md              # Deep-dive problem statement & technical breakdown
 ├── environment/
 │   ├── Dockerfile         # Pinned base image & pre-installed dependencies
 │   ├── .dockerignore      # Build context boundary protection
@@ -62,7 +66,7 @@ task-directory/
 │   └── solve.py           # Validated reference solution pipeline
 ├── tests/
 │   ├── test.sh            # Verifier execution harness
-│   ├── run_tests.py       # Atomic score and CTRF logging wrapper
+│   ├── run_tests.py       # Atomic score and CTRF logging wrapper (where applicable)
 │   └── test_outputs.py    # Pytest evaluation assertions
 └── task.toml              # Metadata, timeouts, resource limits & rubric scoring
 ```
@@ -80,8 +84,12 @@ task-directory/
 # Test the pendulum parameter identification task
 harbor run -p pendulum-parameter-id --agent oracle
 
+# Test the point-in-time entity resolution task
+harbor run -p point-in-time-entity-resolution --agent oracle
+
 # Test baseline agent (ensuring reward is 0.0 when nothing is executed)
 harbor run -p pendulum-parameter-id --agent nop
+harbor run -p point-in-time-entity-resolution --agent nop
 ```
 
 ### Run Custom Agent Evaluations
