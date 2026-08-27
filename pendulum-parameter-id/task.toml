@@ -1,0 +1,45 @@
+artifacts = ["/app/output/calibrated_parameters.json"]
+
+[task]
+name        = "benchmark/pendulum-parameter-id"
+description = "Identify 4 ODE parameters (γ=0.35, L=0.85 m, A=1.2, ω_d=4.8 rad/s) of a driven damped pendulum from noisy telemetry and forecast 50 future angular positions."
+
+[metadata]
+# --- Pre-seeded for you when this repo was created — DO NOT EDIT ---
+category    = "scientific_computing_and_domain_science"
+subcategory = "physics_and_mechanics"
+# --- Fixed for this dataset — LEAVE AS-IS ---
+model_tested = "Opus-4.8"
+agent_tested = "Terminus-2"
+# --- Task-specific fields ---
+task_objective = ["analyze", "transform", "generate"]
+artifact_type  = [
+    "mathematical_or_scientific_model",
+    "generated_output_artifact",
+    "single_script_or_program",
+]
+expert_time_estimate_hours = 3.0
+difficulty_explanation = """
+The dataset is synthetic time-series telemetry generated from a true non-linear driven damped pendulum ODE with added Gaussian measurement noise, calibration offsets, and time jitter. Real-world Mechanical and Control Engineers solve this parameter identification problem when modeling physical systems—such as robotic arm joint dynamics, crane load stabilization, or vehicle suspension systems—to extract physical system parameters (damping, length, driving amplitude, driving frequency) from noisy telemetry for feedforward control and state estimation. The task requires three coupled competencies: (1) recognizing that naive finite-difference derivatives amplify noise on jittered telemetry and using spline smoothing; (2) leveraging the linearity of the ODE in [γ, g/L, A] for fixed ω_d (collocation) to perform a globally convergent grid search over driving frequency, avoiding local minima of simulation-based optimization; (3) accurately forecasting future trajectories using numerical ODE integration.
+"""
+solution_explanation = """
+Load the CSV telemetry data and sort by time. Fit UnivariateSpline low-pass filters (smoothing factor s=N×1e-6, k=5) to obtain smooth theta and omega signals; differentiating the smoothed omega spline once yields angular acceleration α = d²θ/dt² with minimal noise amplification. Form the collocation design matrix Φ = [–|ω|·ω, –sin(θ), cos(ω_d·t)] over a two-pass grid scan of ω_d values (coarse 6000 points across [1, 6] rad/s, then fine 50,000 points around the candidate minimum) and solve Φ·[γ, g/L, A]ᵀ = α via ordinary least squares at each grid point. The candidate ω_d with minimum residual norm directly yields all four parameters (gamma, L=g/(g/L), A, omega_d). Forecast by integrating the fitted ODE via RK45 from the smoothed final state at t_max over 50 uniform 20 ms steps starting at t_max + 0.02 s. Ground-truth: gamma=0.35, L=0.85 m, A=1.2 rad/s², omega_d=4.8 rad/s.
+"""
+verification_explanation = """
+The verifier loads /app/output/calibrated_parameters.json and asserts each scalar parameter is within tight fractional tolerances of ground truth (gamma ±3%, L ±1%, A ±2%, omega_d ±0.5%), and checks that the 50-step forecast MAE <= 0.025 rad against a clean reference integration. These tolerances are calibrated to accommodate legitimate sources of variation—such as spline boundary smoothing artifacts, numerical quadrature tolerances, and discrete sampling noise—while firmly rejecting flawed approaches such as naive finite-differencing (which amplifies noise and distorts gamma by >15%), un-damped linear approximations, or incorrect frequency estimates that lead to rapid phase divergence in the forecast.
+"""
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus      = 2
+memory_mb = 2048
+storage_mb = 10240
+gpus       = 0
+allow_internet = true
+mcp_servers    = []
